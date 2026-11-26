@@ -12,7 +12,7 @@
         <div class="prediction-team">
           <%= f.label field, class: "prediction-team-name" do %>
             <%= team_logo(team, crest) %>
-            <span><%= team %></span>
+            <span><%= prediction_team_name(team) %></span>
           <% end %>
 
           <div class="score-control" data-controller="number-input">
