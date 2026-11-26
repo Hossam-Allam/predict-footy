@@ -1,58 +1,61 @@
 <%= render "shared/header" %>
 
-
 <%= turbo_frame_tag "leagues_frame" do %>
-  <h1 class="Lindex-title">My Leagues</h1>
-  <div class="league-actions">
-    <details class="league-dropdown">
-      <summary class="league-dropdown-toggle">+ League</summary>
-
-      <div class="league-dropdown-panel">
-        <input type="radio" name="league-tab" id="tab-create" class="league-tab-input" checked>
-        <input type="radio" name="league-tab" id="tab-join" class="league-tab-input">
-
-        <div class="league-tabs">
-          <label for="tab-create" class="league-tab-label">Create League</label>
-          <label for="tab-join" class="league-tab-label">Join League</label>
-        </div>
-
-        <div class="league-tab-panel league-tab-panel--create">
-          <%= render "form", league: League.new %>
-        </div>
-
-        <div class="league-tab-panel league-tab-panel--join">
-          <%= render "join_form" %>
-        </div>
-      </div>
-    </details>
-  </div>
   <div class="leagues-container">
-    <% unless @leagues.empty? %>
-      <div class="league-header">
-        <div class="league-name"><strong>League Name</strong></div>
-        <div class="league-points"><strong>Points</strong></div>
-        <div class="league-members"><strong>Rank</strong></div>
+    <header class="league-index-header">
+      <h1 id="my-leagues-heading">My Leagues</h1>
+
+      <div class="league-actions">
+        <details class="league-dropdown">
+          <summary class="league-dropdown-toggle">+ League</summary>
+
+          <div class="league-dropdown-panel">
+            <input type="radio" name="league-tab" id="tab-create" class="league-tab-input" checked>
+            <input type="radio" name="league-tab" id="tab-join" class="league-tab-input">
+
+            <div class="league-tabs">
+              <label for="tab-create" class="league-tab-label">Create League</label>
+              <label for="tab-join" class="league-tab-label">Join League</label>
+            </div>
+
+            <div class="league-tab-panel league-tab-panel--create">
+              <%= render "form", league: League.new %>
+            </div>
+
+            <div class="league-tab-panel league-tab-panel--join">
+              <%= render "join_form" %>
+            </div>
+          </div>
+        </details>
       </div>
+    </header>
 
-      <% @leagues.each do |league| %>
-        <div class="league">
-          <div class="league-name">
-            <%= link_to league.name, my_league_path(league) %>
-          </div>
-          
-          <div class="league-points">
-            <% if (membership = @memberships_by_league[league.id]) %>
-              <%= membership.points %> <% end %>
-          </div>
-
-          <div class="league-members">
-            <% if (rank = @ranks_by_league[league.id]) %>
-              <%= rank %> <% else %>
-              —
+    <div class="leagues-panel">
+      <% if @leagues.any? %>
+        <table class="leagues-table" aria-labelledby="my-leagues-heading">
+          <thead>
+            <tr>
+              <th scope="col" class="league-name">League</th>
+              <th scope="col" class="league-points">Points</th>
+              <th scope="col" class="league-rank">Rank</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @leagues.each do |league| %>
+              <% points = @memberships_by_league[league.id]&.points %>
+              <tr>
+                <th scope="row" class="league-name">
+                  <%= link_to league.name, my_league_path(league) %>
+                </th>
+                <td class="league-points"><%= number_with_delimiter(points) || "—" %></td>
+                <td class="league-rank"><%= @ranks_by_league[league.id] || "—" %></td>
+              </tr>
             <% end %>
-          </div>
-        </div>
+          </tbody>
+        </table>
+      <% else %>
+        <p class="leagues-empty">No leagues yet.</p>
       <% end %>
-    <% end %>
+    </div>
   </div>
 <% end %>

@@ -2,56 +2,37 @@
     text-align: center;
 }
 
-.leagues-container {
-    display: grid;
-    gap: 1rem;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-.league {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    border-bottom: 2px solid rgb(126, 124, 124);
-    padding: 20px;
-    align-items: center;
-}
-
-.league-header{
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    padding: 20px;
-    color: #555;
-    border-top: 2px solid rgb(170, 110, 110);
-}
-
-.league-name,
-.league-points,
-.league-members {
-    text-align: center;
-}
-
-.league-name>a {
-    color: rgb(162, 166, 198);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.league-name>a:hover {
-    color: rgb(155, 164, 232);
-}
-
-.league:hover {
-    background-color: antiquewhite;
-}
-
-/* show page */
-
+.leagues-container,
 .league-detail {
     width: min(44rem, calc(100% - 1.5rem));
     margin: clamp(1.25rem, 4vw, 2rem) auto 2rem;
     color: var(--accent-ink);
+}
+
+.league-index-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.league-index-header .league-actions {
+    margin-bottom: 0;
+}
+
+@media (min-width: 64rem) {
+    .league-index-header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.league-index-header h1,
+.league-detail-header h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 4vw, 2.2rem);
+    line-height: 1.2;
 }
 
 .league-detail-header {
@@ -68,9 +49,6 @@
 .league-detail-header h1 {
     flex: 1 1 18rem;
     min-width: 0;
-    margin: 0;
-    font-size: clamp(1.65rem, 4vw, 2.2rem);
-    line-height: 1.2;
     overflow-wrap: anywhere;
 }
 
@@ -134,6 +112,7 @@
     background: var(--surface-raised);
 }
 
+.leagues-panel,
 .standings-panel {
     overflow: hidden;
     border: 1px solid #d8dfe9;
@@ -160,6 +139,7 @@
     font-size: 0.875rem;
 }
 
+.leagues-table,
 .standings-table {
     width: 100%;
     border-collapse: collapse;
@@ -168,32 +148,33 @@
     overflow-wrap: anywhere;
 }
 
-.standings-table th,
-.standings-table td {
+:is(.leagues-table, .standings-table) :is(th, td) {
     box-sizing: border-box;
     padding: 0.75rem 0;
 }
 
-.standings-table thead {
+:is(.leagues-table, .standings-table) thead {
     border-bottom: 1px solid #d8dfe9;
     background: #f1f3f7;
     color: #4e5c71;
     font-size: 0.8rem;
 }
 
-.standings-table thead th {
+:is(.leagues-table, .standings-table) thead th {
     padding-block: 0.65rem;
 }
 
-.standings-table tbody tr + tr {
+:is(.leagues-table, .standings-table) tbody tr + tr {
     border-top: 1px solid #e8ecf2;
 }
 
+.leagues-table .league-rank,
 .standings-table .standings-rank {
     width: clamp(3.25rem, 15vw, 5rem);
     text-align: center;
 }
 
+.leagues-table td.league-rank,
 .standings-table td.standings-rank {
     color: #4e5c71;
     font-size: 0.875rem;
@@ -209,16 +190,19 @@
     background: #f3f6fc;
 }
 
+.leagues-table tbody .league-name,
 .standings-player {
     font-weight: 600;
 }
 
+.league-name a,
 .standings-player a {
     color: var(--accent-ink);
     text-decoration-color: var(--accent);
     text-underline-offset: 0.2em;
 }
 
+.league-name a:hover,
 .standings-player a:hover {
     color: #a91935;
 }
@@ -230,6 +214,7 @@
     font-size: 0.75rem;
 }
 
+.leagues-table .league-points,
 .standings-table .standings-points {
     width: clamp(4.25rem, 20vw, 8rem);
     padding-inline: 0.4rem clamp(0.85rem, 4vw, 1.5rem);
@@ -238,11 +223,37 @@
     text-align: right;
 }
 
+.leagues-empty,
 .standings-empty {
     margin: 0;
     padding: 1.5rem;
     color: #4e5c71;
     text-align: center;
+}
+
+.leagues-table thead .league-name,
+.league-name a {
+    padding-inline: clamp(0.85rem, 4vw, 1.5rem);
+}
+
+.leagues-table tbody .league-name {
+    padding: 0;
+}
+
+.league-name a {
+    display: block;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 0.75rem;
+}
+
+.leagues-table tbody tr:is(:hover, :focus-within) {
+    background: #f3f6fc;
+}
+
+.league-name a:focus-visible {
+    outline: 2px solid #a91935;
+    outline-offset: -2px;
 }
 
 .standings-pagination .pagination {
