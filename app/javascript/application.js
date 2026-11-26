@@ -19,8 +19,8 @@ document.addEventListener("turbo:load", formatLocalTimes)
 document.addEventListener("turbo:frame-load", formatLocalTimes)
 document.addEventListener("turbo:before-stream-render", (event) => {
   const originalRender = event.detail.render
-  event.detail.render = (streamElement) => {
-    originalRender(streamElement)
+  event.detail.render = async (streamElement) => {
+    await originalRender(streamElement)
     formatLocalTimes()
   }
 })

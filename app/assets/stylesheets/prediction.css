@@ -153,6 +153,7 @@
 
   .prediction-kickoff {
     display: block;
+    min-height: 1lh;
     margin-top: 0.25rem;
     color: var(--muted);
     font-size: 0.8rem;

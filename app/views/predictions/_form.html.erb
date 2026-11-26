@@ -1,8 +1,5 @@
 <%= form_with model: [@match, @prediction], namespace: dom_id(@match), class: "pred-form" do |f| %>
   <header class="prediction-header">
-    <%= content_tag(turbo_frame_request? ? :h2 : :h1,
-                    @prediction.persisted? ? "Edit prediction" : "Predict the score",
-                    class: "prediction-title") %>
     <%= local_time_tag(@match.scheduled_at, class: "prediction-kickoff") %>
   </header>
 
@@ -34,7 +31,7 @@
 
     <%= button_tag type: "submit", class: "pred-btn", name: nil do %>
       <span class="prediction-submit-desktop"><%= @prediction.persisted? ? "Update" : "Submit" %></span>
-      <span class="prediction-submit-mobile"><%= @prediction.persisted? ? "Update prediction" : "Save prediction" %></span>
+      <span class="prediction-submit-mobile"><%= @prediction.persisted? ? "Update" : "Save" %></span>
     <% end %>
   </div>
 <% end %>
