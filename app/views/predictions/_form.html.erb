@@ -1,55 +1,40 @@
-<%= form_with model: [@match, @prediction], class: "pred-form" do |f| %>
-  <div class="pred-input">
+<%= form_with model: [@match, @prediction], namespace: dom_id(@match), class: "pred-form" do |f| %>
+  <header class="prediction-header">
+    <%= content_tag(turbo_frame_request? ? :h2 : :h1,
+                    @prediction.persisted? ? "Edit prediction" : "Predict the score",
+                    class: "prediction-title") %>
+    <%= local_time_tag(@match.scheduled_at, class: "prediction-kickoff") %>
+  </header>
 
-    <!-- HOME SCORE CONTROL -->
-    <div class="score-control"
-         data-controller="number-input">
-      
-      <div class="score-buttons">
-        <button class="btn-plus"
-                data-action="number-input#increment">+</button>
-        <button class="btn-minus"
-                data-action="number-input#decrement">−</button>
-      </div>
+  <div class="prediction-body">
+    <div class="prediction-teams">
+      <% [
+        [:home_score, @match.home, @match.home_crest],
+        [:away_score, @match.away, @match.away_crest]
+      ].each do |field, team, crest| %>
+        <div class="prediction-team">
+          <%= f.label field, class: "prediction-team-name" do %>
+            <%= team_logo(team, crest) %>
+            <span><%= team %></span>
+          <% end %>
 
-      <%= f.label :home_score,
-            team_logo(@prediction.match.home, @prediction.match.home_crest) %>
-
-      <%= f.number_field :home_score,
-            class: "form-control",
-            min: 0,
-            data: { "number-input-target": "input" } %>
-
-      
-
+          <div class="score-control" data-controller="number-input">
+            <button type="button" class="score-decrease" aria-label="Decrease <%= team %> score" data-action="number-input#decrement">−</button>
+            <%= f.number_field field, class: "prediction-score", min: 0, inputmode: "numeric",
+                                      aria: { label: "#{team} predicted score" },
+                                      data: { "number-input-target": "input" } %>
+            <button type="button" class="score-increase" aria-label="Increase <%= team %> score" data-action="number-input#increment">+</button>
+          </div>
+        </div>
+        <% if field == :home_score %>
+          <span class="prediction-divider" aria-hidden="true">–</span>
+        <% end %>
+      <% end %>
     </div>
 
-    <span class="dash">–</span>
-
-    <!-- AWAY SCORE CONTROL -->
-    <div class="score-control"
-         data-controller="number-input">
-
-      <%= f.number_field :away_score,
-            class: "form-control",
-            min: 0,
-            data: { "number-input-target": "input" } %>
-
-      <%= f.label :away_score,
-            team_logo(@prediction.match.away, @prediction.match.away_crest) %>
-
-      <div class="score-buttons">
-        <button class="btn-plus"
-                data-action="number-input#increment">+</button>
-        <button class="btn-minus"
-                data-action="number-input#decrement">−</button>
-      </div>
-
-    </div>
-
+    <%= button_tag type: "submit", class: "pred-btn", name: nil do %>
+      <span class="prediction-submit-desktop"><%= @prediction.persisted? ? "Update" : "Submit" %></span>
+      <span class="prediction-submit-mobile"><%= @prediction.persisted? ? "Update prediction" : "Save prediction" %></span>
+    <% end %>
   </div>
-
-  <%= f.submit @prediction.persisted? ? "Update" : "Submit",
-               class: "pred-btn" %>
 <% end %>
-

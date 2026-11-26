@@ -1,0 +1,9 @@
+<%# locals: (prediction:, show_date: false) %>
+<% outcome = case prediction.points_awarded
+             when 3 then "correct"
+             when 1 then "close"
+             when 0 then "incorrect"
+             end %>
+<%= render "matches/card", match: prediction.match,
+                           score: "#{prediction.home_score} – #{prediction.away_score}",
+                           show_date: show_date, outcome: outcome %>

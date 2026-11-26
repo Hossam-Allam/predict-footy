@@ -3,24 +3,9 @@
     <%= link_to new_match_prediction_path(match),
                 class: "match-link",
                 data: { turbo_frame: dom_id(match, :frame) } do %>
-      <div class="match">
-        <%= team_logo(match.home, match.home_crest) %>
-        <h3 class="team"><%= match.home %></h3>
-        <%= local_time_tag(match.scheduled_at, class: "date") %>
-        <h3 class="team"><%= match.away %></h3>
-        <%= team_logo(match.away, match.away_crest) %>
-      </div>
+      <%= render "matches/card", match: match %>
     <% end %>
   <% else %>
-    <div class="match disabled">
-      <%= team_logo(match.home, match.home_crest) %>
-      <h3 class="team"><%= match.home %></h3>
-      <p class="date">
-        <%= local_time_tag(match.scheduled_at, class: "date") %>
-        Sign in to predict
-      </p>
-      <h3 class="team"><%= match.away %></h3>
-      <%= team_logo(match.away, match.away_crest) %>
-    </div>
+    <%= render "matches/card", match: match, sign_in_notice: true %>
   <% end %>
 <% end %>

@@ -1,24 +1,25 @@
 <%= render "shared/header" %>
 <h1 class="Mindex-title">Fixtures</h1>
 
-<div class="match-filter-buttons">
-  <%= link_to "Upcoming", root_path(match_type: "upcoming"), class: "upcoming-matches-button" %>
-  <%= link_to "Results", root_path(match_type: "finished"), class: "finished-matches-button" %>
-</div>
+<% showing_results = params[:match_type] == 'finished' %>
+<nav class="match-filter-buttons fixture-filters" aria-label="Filter fixtures">
+  <%= link_to "Upcoming", root_path(match_type: "upcoming"), aria: { current: showing_results ? nil : "page" } %>
+  <%= link_to "Results", root_path(match_type: "finished"), aria: { current: showing_results ? "page" : nil } %>
+</nav>
 
 <div class="matches-container" data-controller="matches-animation">
-  <% if params[:match_type] == 'finished' %>
+  <% if showing_results %>
     <%= render partial: "finished_matches", collection: @finished_matches, as: :match %>
   <% elsif @upcoming_matches.empty? %>
-      <h3 class="Mindex-title">Season Over, new season fixtures yet to be announced</h3>
+    <h3 class="Mindex-title">Season Over, new season fixtures yet to be announced</h3>
     <%= render partial: "finished_matches", collection: @finished_matches, as: :match %>
   <% else %>
-    <%= render partial: "upcoming_matches", collection: @upcoming_matches, as: :match %>
+    <%= render @upcoming_matches %>
   <% end %>
 </div>
 
 <div class="pagination">
-  <% if params[:match_type] == 'finished' %>
+  <% if showing_results %>
     <%= paginate @finished_matches %>
   <% elsif @upcoming_matches.empty? %>
     <%= paginate @finished_matches %>

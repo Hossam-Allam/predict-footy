@@ -25,13 +25,13 @@ module ApplicationHelper
 
   def team_logo(team_name, crest_url = nil)
     if (logo_filename = TEAM_LOGO_MAP[team_name])
-      image_tag("teams/#{logo_filename}", class: "team-logo")
+      image_tag("teams/#{logo_filename}", class: "team-logo", alt: "")
     elsif crest_url.present?
-      image_tag(crest_url, class: "team-logo")
+      image_tag(crest_url, class: "team-logo", alt: "")
     else
       image_tag(
         "http://img.freepik.com/premium-vector/vector-football-logo-football-logo-football-club-sign_627382-60.jpg",
-        class: "team-logo"
+        class: "team-logo", alt: ""
       )
     end
   end

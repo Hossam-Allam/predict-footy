@@ -1,14 +1,9 @@
 <%= render "shared/header" %>
-<h1 class="Lindex-title">
-  <% if @prediction.persisted? %>
-    Edit Your Prediction
-    
-  <% else %>
-    Make Your Prediction
+<div class="prediction-page">
+  <h1 class="Lindex-title prediction-page-title">
+    <%= @prediction.persisted? ? "Edit Your Prediction" : "Make Your Prediction" %>
+  </h1>
+  <%= turbo_frame_tag dom_id(@match, :frame) do %>
+    <%= render "form" %>
   <% end %>
-</h1>
-<%= turbo_frame_tag dom_id(@match, :frame) do %>
-  <%= render "form" %>
-<% end %>
-
-
+</div>

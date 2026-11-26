@@ -1,0 +1,28 @@
+<%# locals: (match:, score: nil, show_date: true, sign_in_notice: false, outcome: nil) %>
+<div class="<%= class_names('match', outcome) %>">
+  <div class="match-team match-team-home">
+    <%= team_logo(match.home, match.home_crest) %>
+    <h3 class="match-team-name"><%= match.home %></h3>
+  </div>
+
+  <div class="match-details">
+    <% if show_date %>
+      <%= local_time_tag(match.scheduled_at, class: "match-date") %>
+    <% end %>
+
+    <% if score %>
+      <strong class="match-score"><%= score %></strong>
+    <% else %>
+      <span class="match-versus" aria-hidden="true">vs</span>
+    <% end %>
+
+    <% if sign_in_notice %>
+      <span class="match-sign-in">Sign in to predict</span>
+    <% end %>
+  </div>
+
+  <div class="match-team match-team-away">
+    <%= team_logo(match.away, match.away_crest) %>
+    <h3 class="match-team-name"><%= match.away %></h3>
+  </div>
+</div>
