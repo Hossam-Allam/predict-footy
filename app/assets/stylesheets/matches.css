@@ -99,11 +99,11 @@
 }
 
 .match.close {
-    --outcome-color: #ddf34e;
+    --outcome-color: #ff9a53;
 }
 
 .match.incorrect {
-    --outcome-color: #bc5261;
+    --outcome-color: #e04a5e;
 }
 
 .match.correct:hover,
