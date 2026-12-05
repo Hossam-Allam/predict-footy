@@ -20,24 +20,26 @@ class Prediction < ApplicationRecord
 
   def evaluate
     return unless match.status == "FINISHED"
-    return unless self.season == CURRENT_SEASON
-    new_points = calculate_points
+    return unless season == CURRENT_SEASON
 
-    # First evaluation or zero points
-    if self.points_awarded.nil? || self.points_awarded == 0
-      self.points_awarded = new_points
-      save!
-      user.league_memberships.where(season: CURRENT_SEASON).each do |membership|
-        membership.increment!(:points, new_points)
+    new_points = calculate_points
+    return if points_awarded == new_points
+
+    transaction do
+      if points_awarded.nil?
+        update!(points_awarded: new_points)
+        adjust_league_points!(new_points) if new_points != 0
+      else
+        reevaluate_prediction!(new_points)
       end
-      # Already evaluated; if points differ, adjust the score and update league membership points accordingly.
-    elsif self.points_awarded != new_points
-      reevaluate_prediction!(new_points)
     end
   end
 
   def self.evaluate_all
-    where(season: CURRENT_SEASON).find_each(&:evaluate)
+    joins(:match)
+      .where(season: CURRENT_SEASON, matches: { status: "FINISHED" })
+      .includes(:match)
+      .find_each(&:evaluate)
   end
 
   private
@@ -68,12 +70,15 @@ class Prediction < ApplicationRecord
 
   # Re-Adjusting the points and update the user's league scores accordingly.
   def reevaluate_prediction!(new_points)
-    difference = new_points - self.points_awarded
-    user.league_memberships.where(season: CURRENT_SEASON).each do |membership|
-      membership.increment!(:points, difference)
+    difference = new_points - points_awarded
+    adjust_league_points!(difference)
+    update!(points_awarded: new_points)
+  end
+
+  def adjust_league_points!(delta)
+    LeagueMembership.where(user_id: user_id, season: CURRENT_SEASON).each do |membership|
+      membership.increment!(:points, delta)
     end
-    self.points_awarded = new_points
-    save!
   end
 
   def outcome_correct?(predicted_home, predicted_away, actual_home, actual_away)
