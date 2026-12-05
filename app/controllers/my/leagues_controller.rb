@@ -20,7 +20,7 @@ class My::LeaguesController < ApplicationController
 
   def show
     @league = current_user.leagues.find(params[:id])
-    @memberships = @league.league_memberships.where(season: ::Season.current).order(points: :desc).page(params[:page]).per(10)
+    @memberships = @league.league_memberships.where(season: ::Season.current).includes(:user).order(points: :desc).page(params[:page]).per(10)
   end
 
   def new
