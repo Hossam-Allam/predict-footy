@@ -46,7 +46,7 @@ export default class extends Controller {
   }
 
   get animatePredictions() {
-    return window.matchMedia("(max-width: 600px) and (prefers-reduced-motion: no-preference)").matches;
+    return window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
   }
 
   animatePrediction(frame, height, selector) {

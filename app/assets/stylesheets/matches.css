@@ -53,8 +53,12 @@
     gap: 0.3rem;
 }
 
+.match-date,
+.match-sign-in {
+    color: #a91935;
+}
+
 .match-date {
-    color: #4e5c71;
     font-size: 0.875rem;
     font-weight: 600;
 }
@@ -73,7 +77,6 @@
 }
 
 .match-sign-in {
-    color: #a91935;
     font-size: 0.8rem;
     font-weight: 700;
 }
