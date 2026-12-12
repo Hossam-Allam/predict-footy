@@ -156,6 +156,88 @@
     color: var(--text);
 }
 
+@media (width > 600px) {
+    .match {
+        grid-template-columns: minmax(0, 1fr) minmax(4rem, auto) minmax(0, 1fr);
+        grid-template-rows: 1fr auto 1fr;
+        grid-template-areas:
+            "date date date"
+            "home score away"
+            "notice notice notice";
+        gap: 0 clamp(0.5rem, 1vw, 1rem);
+        min-height: 4.75rem;
+        padding: 0.75rem clamp(0.875rem, 2.5vw, 1.5rem);
+        border: 1px solid #d8dfe9;
+        border-radius: 0.75rem;
+        background: #ffffff;
+        color: var(--accent-ink);
+    }
+
+    .match-team {
+        gap: 0.625rem;
+        text-align: left;
+    }
+
+    .match-team-home {
+        grid-area: home;
+    }
+
+    .match-team-away {
+        grid-area: away;
+        text-align: right;
+    }
+
+    .match-team .team-logo {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .match-team-name {
+        font-size: 0.9375rem;
+    }
+
+    .match-details {
+        display: contents;
+    }
+
+    .match-date {
+        grid-area: date;
+        align-self: end;
+        margin-bottom: 0.375rem;
+        font-size: 0.8rem;
+    }
+
+    .match-score,
+    .match-versus {
+        grid-area: score;
+        justify-self: center;
+    }
+
+    .match-versus {
+        display: block;
+        color: #4e5c71;
+        font-size: 0.8rem;
+    }
+
+    .match-sign-in {
+        grid-area: notice;
+        align-self: start;
+        margin-top: 0.375rem;
+    }
+
+    .match-link {
+        border-radius: 0.75rem;
+    }
+
+    .match-link:hover .match {
+        border-color: #aeb8c8;
+    }
+
+    .match:is(.correct, .close, .incorrect) {
+        border-inline-end: 4px solid var(--outcome-color);
+    }
+}
+
 @media (max-width: 600px) {
     .matches-container {
         gap: 0.75rem;
