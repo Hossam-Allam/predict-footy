@@ -34,9 +34,20 @@
 
         <% if user_signed_in? %>
 
-          <span class="user-name">Hi, <%= current_user.name %></span>
+          <%= link_to "Hi, #{current_user.name}", edit_user_registration_path, class: "nav-link user-name" %>
 
-          <%= link_to "Sign out", destroy_user_session_path, class: "nav-link sign-out", data: { turbo_method: :delete } %>
+          <%= link_to "Sign out", destroy_user_session_path, class: "nav-link sign-out header-sign-out",
+                      data: { turbo_method: :delete } %>
+
+          <details class="profile-menu" data-controller="profile-menu"
+                   data-action="click@document->profile-menu#closeOutside keydown.esc@document->profile-menu#closeOnEscape turbo:before-cache@document->profile-menu#close">
+            <summary class="nav-link profile-menu-toggle">Profile</summary>
+            <div class="profile-menu-panel">
+              <%= link_to "Profile", edit_user_registration_path %>
+              <%= link_to "Sign out", destroy_user_session_path, class: "profile-menu-sign-out",
+                          data: { turbo_method: :delete } %>
+            </div>
+          </details>
 
         <% else %>
 

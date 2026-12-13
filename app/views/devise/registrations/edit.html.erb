@@ -1,48 +1,105 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<% content_for :title, "Profile | Footy Predict" %>
+<%= render "shared/header" %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<div class="profile-page">
+  <header class="profile-heading">
+    <h1>Profile</h1>
+    <p><%= resource.email %></p>
+  </header>
 
-  <div class="field">
-    <%= f.label :name %>
-    <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+  <% if notice.present? %>
+    <p class="profile-message" role="status"><%= notice %></p>
+  <% end %>
+  <% if resource.errors.any? %>
+    <ul class="profile-message profile-errors" role="alert">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
   <% end %>
 
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
-    <% end %>
+  <div class="profile-layout">
+    <section class="profile-card" aria-labelledby="account-heading">
+      <h2 id="account-heading">Account details</h2>
+
+      <%= form_with model: resource, scope: resource_name, url: registration_path(resource_name),
+                    method: :put, class: "profile-form" do |f| %>
+        <div class="profile-field">
+          <%= f.label :name, "Display name" %>
+          <%= f.text_field :name, autocomplete: "name", required: true %>
+        </div>
+        <%= f.button "Save name", class: "profile-button" %>
+      <% end %>
+
+      <%= tag.details class: "profile-details", open: (resource.errors.attribute_names - [:name]).any? do %>
+        <summary>Email and password</summary>
+
+        <%= form_with model: resource, scope: resource_name, url: registration_path(resource_name),
+                      method: :put, class: "profile-form" do |f| %>
+          <div class="profile-field">
+            <%= f.label :email %>
+            <%= f.email_field :email, autocomplete: "email", required: true %>
+          </div>
+
+          <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+            <p class="profile-hint">Awaiting confirmation for <%= resource.unconfirmed_email %>.</p>
+          <% end %>
+
+          <div class="profile-field">
+            <%= f.label :password, "New password" %>
+            <%= f.password_field :password, autocomplete: "new-password", minlength: @minimum_password_length,
+                                 aria: { describedby: "profile-password-hint" } %>
+            <p id="profile-password-hint" class="profile-hint">Leave blank to keep your current password.</p>
+          </div>
+
+          <div class="profile-field">
+            <%= f.label :password_confirmation, "Confirm new password" %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+          </div>
+
+          <div class="profile-field">
+            <%= f.label :current_password %>
+            <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
+          </div>
+
+          <div class="profile-form-actions">
+            <%= f.button "Save changes", class: "profile-button" %>
+            <%= link_to "Reset password", new_user_password_path %>
+          </div>
+        <% end %>
+      <% end %>
+
+      <details class="profile-details">
+        <summary>Delete account</summary>
+        <p class="profile-hint">This permanently deletes your account and predictions.</p>
+        <%= button_to "Delete account", registration_path(resource_name), method: :delete,
+                      class: "profile-button profile-delete",
+                      form: { data: { turbo_confirm: "Permanently delete your account?" } } %>
+      </details>
+    </section>
+
+    <section class="profile-card" aria-labelledby="profile-stats-heading">
+      <div class="profile-card-heading">
+        <h2 id="profile-stats-heading">Prediction stats</h2>
+        <span>This season</span>
+      </div>
+
+      <dl class="profile-stats">
+        <div>
+          <dt>Predictions</dt>
+          <dd><%= number_with_delimiter(@prediction_stats.fetch(:predictions)) %></dd>
+        </div>
+        <div>
+          <dt>Exact scores</dt>
+          <dd><%= number_with_delimiter(@prediction_stats.fetch(:exact_scores)) %></dd>
+        </div>
+        <div>
+          <dt>Points</dt>
+          <dd><%= number_with_delimiter(@prediction_stats.fetch(:points)) %></dd>
+        </div>
+      </dl>
+
+      <%= link_to "Prediction history", my_predictions_path %>
+    </section>
   </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>
