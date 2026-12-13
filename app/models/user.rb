@@ -10,7 +10,7 @@ class User < ApplicationRecord
   has_many :mobile_auth_handoffs, dependent: :destroy
 
   validates :email, uniqueness: { allow_blank: true }
-  validates :name, presence: true
+  validates :name, presence: true, uniqueness: { case_sensitive: false, message: "taken" }
 
   after_create :join_worldwide_league
 

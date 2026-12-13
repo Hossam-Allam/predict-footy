@@ -28,4 +28,8 @@
 #       enabled: "ON"
 
 en:
+  activerecord:
+    attributes:
+      user:
+        name: "Username"
   hello: "Hello world"
