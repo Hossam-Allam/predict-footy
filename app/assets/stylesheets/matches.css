@@ -58,6 +58,12 @@
     color: #a91935;
 }
 
+.match-default {
+    color: #4e5c71;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
 .match-date {
     font-size: 0.875rem;
     font-weight: 600;
@@ -222,7 +228,8 @@
         font-size: 0.8rem;
     }
 
-    .match-sign-in {
+    .match-sign-in,
+    .match-default {
         grid-area: notice;
         align-self: start;
         margin-top: 0.375rem;
@@ -328,7 +335,8 @@
         text-transform: uppercase;
     }
 
-    .match-sign-in {
+    .match-sign-in,
+    .match-default {
         grid-area: notice;
         margin-top: 0.65rem;
     }

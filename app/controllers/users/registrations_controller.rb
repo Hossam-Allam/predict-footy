@@ -1,12 +1,12 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   def edit
-    load_prediction_stats
+    load_profile
     super
   end
 
   def update
     super do |user|
-      load_prediction_stats if user.errors.any?
+      load_profile if user.errors.any?
     end
   end
 
@@ -26,7 +26,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   private
 
-  def load_prediction_stats
+  def load_profile
+    @default_prediction_setting = resource.default_prediction_settings.latest_first.first ||
+      resource.default_prediction_settings.build
+
     counts = resource.predictions.where(season: Season.current).group(:points_awarded).count
     @prediction_stats = {
       predictions: counts.values.sum,

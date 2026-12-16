@@ -101,5 +101,53 @@
 
       <%= link_to "Prediction history", my_predictions_path %>
     </section>
+
+    <section class="profile-card" id="default-prediction" aria-labelledby="default-prediction-heading">
+      <%= form_with model: @default_prediction_setting, scope: :default_prediction, url: my_default_prediction_path,
+                    method: :post, class: "default-prediction-form" do |f| %>
+        <div class="profile-card-heading">
+          <div>
+            <h2 id="default-prediction-heading">Default prediction</h2>
+            <p class="profile-hint" id="default-prediction-hint">Use this score when you haven’t made a pick. Changes apply to future kickoffs.</p>
+          </div>
+
+          <%= f.label :enabled, class: "default-prediction-switch" do %>
+            <%= f.check_box :enabled, role: "switch", aria: { describedby: "default-prediction-hint" } %>
+            Use a default prediction
+          <% end %>
+        </div>
+
+        <% if flash[:default_prediction_notice].present? %>
+          <p class="profile-message" role="status"><%= flash[:default_prediction_notice] %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="profile-message profile-errors" role="alert"><%= alert %></p>
+        <% end %>
+
+        <div class="default-prediction-actions">
+          <div class="default-scoreline">
+            <% [ :home, :away ].each do |side| %>
+              <% field = :"#{side}_score" %>
+              <div class="default-score" data-controller="number-input">
+                <%= f.label field, "#{side.to_s.capitalize} score" %>
+                <div class="default-score-stepper">
+                  <%= f.number_field field, min: 0, step: 1, inputmode: "numeric", required: true,
+                                     data: { "number-input-target": "input" } %>
+                  <button type="button" class="default-score-increase" aria-label="Increase <%= side %> score"
+                          data-action="number-input#increment">+</button>
+                  <button type="button" class="default-score-decrease" aria-label="Decrease <%= side %> score"
+                          data-action="number-input#decrement">−</button>
+                </div>
+              </div>
+              <% if side == :home %>
+                <span class="default-score-divider" aria-hidden="true">–</span>
+              <% end %>
+            <% end %>
+          </div>
+
+          <%= f.button "Save default prediction", class: "profile-button" %>
+        </div>
+      <% end %>
+    </section>
   </div>
 </div>

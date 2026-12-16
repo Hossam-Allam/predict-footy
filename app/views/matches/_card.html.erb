@@ -1,4 +1,4 @@
-<%# locals: (match:, score: nil, show_date: true, sign_in_notice: false, outcome: nil) %>
+<%# locals: (match:, score: nil, show_date: true, sign_in_notice: false, outcome: nil, generated_from_default: false) %>
 <div class="<%= class_names('match', outcome) %>">
   <div class="match-team match-team-home">
     <%= team_logo(match.home, match.home_crest) %>
@@ -18,6 +18,8 @@
 
     <% if sign_in_notice %>
       <span class="match-sign-in">Sign in to predict</span>
+    <% elsif generated_from_default %>
+      <span class="match-default">Default</span>
     <% end %>
   </div>
 

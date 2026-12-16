@@ -123,6 +123,172 @@
     font: inherit;
 }
 
+#default-prediction {
+    grid-column: 1 / -1;
+    scroll-margin-top: 5rem;
+}
+
+.default-prediction-form .profile-hint {
+    margin: 0.25rem 0 0;
+}
+
+.default-prediction-form .profile-message {
+    margin: 0.875rem 0 0;
+}
+
+.default-prediction-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.default-prediction-switch input[type="checkbox"] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 2.5rem;
+    height: 1.375rem;
+    margin: 0;
+    padding: 0 0.2rem;
+    border: 1px solid #aeb8c8;
+    border-radius: 1rem;
+    background: #cbd2dc;
+    cursor: inherit;
+}
+
+.default-prediction-switch input[type="checkbox"]::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.default-prediction-switch input:checked {
+    justify-content: flex-end;
+    border-color: var(--surface);
+    background: var(--surface);
+}
+
+@media (forced-colors: active) {
+    .default-prediction-switch input[type="checkbox"] {
+        appearance: auto;
+        display: inline-block;
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .default-prediction-switch input[type="checkbox"]::before {
+        content: none;
+    }
+}
+
+.default-prediction-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.875rem 1.25rem;
+    margin-top: 0.875rem;
+    padding: 0.875rem clamp(0.75rem, 3vw, 1.25rem);
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    background: #f1f4f9;
+}
+
+.default-scoreline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+    gap: 0.5rem;
+    width: min(100%, 14rem);
+}
+
+.default-score label {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: #4e5c71;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.default-score-divider {
+    align-self: end;
+    padding-bottom: 1.5rem;
+    color: #4e5c71;
+}
+
+.default-score-stepper {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-rows: repeat(2, 2.125rem);
+    grid-template-areas:
+        "increase score"
+        "decrease score";
+    border: 1px solid #c5cfdd;
+    border-radius: 0.375rem;
+    background: #fff;
+}
+
+.default-score:last-child .default-score-stepper {
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
+    grid-template-areas:
+        "score increase"
+        "score decrease";
+}
+
+.default-score-stepper input,
+.default-score-stepper button {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+}
+
+.default-score-stepper input {
+    grid-area: score;
+    appearance: textfield;
+    background: #fff;
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.default-score-stepper input::-webkit-inner-spin-button,
+.default-score-stepper input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.default-score-stepper button {
+    background: #f7f9fc;
+    color: #4e5c71;
+    font-size: 1.125rem;
+    cursor: pointer;
+}
+
+.default-score-stepper button:hover {
+    background: #e4ebf5;
+}
+
+.default-score-stepper .default-score-increase {
+    grid-area: increase;
+}
+
+.default-score-stepper .default-score-decrease {
+    grid-area: decrease;
+}
+
 .profile-button {
     min-height: 44px;
     padding: 0.5rem 0.875rem;
@@ -177,10 +343,13 @@
 }
 
 .profile-errors {
-    padding-inline-start: 2rem;
     border-color: #e4c1c9;
     background: #fff2f3;
     color: #a91935;
+}
+
+ul.profile-errors {
+    padding-inline-start: 2rem;
 }
 
 .profile-page :is(a, button, input, summary):focus-visible {
@@ -191,5 +360,15 @@
 @media (max-width: 700px) {
     .profile-layout {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .default-prediction-actions {
+        flex-direction: column;
+    }
+
+    .default-prediction-actions .profile-button {
+        width: 100%;
     }
 }

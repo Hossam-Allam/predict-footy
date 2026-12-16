@@ -7,6 +7,7 @@ class User < ApplicationRecord
   has_many :league_memberships, dependent: :destroy
   has_many :leagues, through: :league_memberships
   has_many :predictions, dependent: :destroy
+  has_many :default_prediction_settings, dependent: :delete_all
   has_many :mobile_auth_handoffs, dependent: :destroy
 
   validates :email, uniqueness: { allow_blank: true }

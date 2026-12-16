@@ -6,4 +6,5 @@
              end %>
 <%= render "matches/card", match: prediction.match,
                            score: "#{prediction.home_score} – #{prediction.away_score}",
-                           show_date: show_date, outcome: outcome %>
+                           show_date: show_date, outcome: outcome,
+                           generated_from_default: prediction.generated_from_default? %>

@@ -9,29 +9,36 @@ class PredictionsController < ApplicationController
   end
 
   def create
-    @prediction = @match.predictions.find_or_initialize_by(user: current_user, season: ::Season.current)
+    saved = @match.with_lock do
+      @prediction = @match.predictions.find_or_initialize_by(user: current_user, season: ::Season.current)
+      @prediction.update(prediction_params)
+    end
 
-    if @prediction.update(prediction_params)
+    if saved
       respond_to do |format|
         format.turbo_stream # renders create.turbo_stream.erb to replace just that frame
         format.html { redirect_to root_path(page: params[:page]), notice: "Prediction submitted successfully." }
       end
     else
-      render :new
+      render :new, formats: [ :html ], status: :unprocessable_entity
     end
   end
 
-def update
-  @prediction = @match.predictions.find_by(user: current_user, season: ::Season.current)
-  if @prediction.update(prediction_params)
-    respond_to do |format|
-      format.turbo_stream
-      format.html { redirect_to root_path(page: params[:page]), notice: "Your prediction was updated successfully." }
+  def update
+    saved = @match.with_lock do
+      @prediction = @match.predictions.find_by!(id: params[:id], user: current_user, season: ::Season.current)
+      @prediction.update(prediction_params)
     end
-  else
-    render :new
+
+    if saved
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to root_path(page: params[:page]), notice: "Your prediction was updated successfully." }
+      end
+    else
+      render :new, formats: [ :html ], status: :unprocessable_entity
+    end
   end
-end
 
 
   private

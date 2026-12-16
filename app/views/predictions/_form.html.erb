@@ -3,6 +3,10 @@
     <%= local_time_tag(@match.scheduled_at, class: "prediction-kickoff") %>
   </header>
 
+  <% if @prediction.errors.any? %>
+    <p class="prediction-errors" role="alert"><%= @prediction.errors.full_messages.to_sentence %></p>
+  <% end %>
+
   <div class="prediction-body">
     <div class="prediction-teams">
       <% [

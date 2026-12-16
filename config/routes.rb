@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   end
 
   namespace :my do
+    resource :default_prediction, only: :create
     resources :leagues, only: [ :index, :show, :new, :create ] do
       collection do
         post "join", to: "leagues#join", as: :join_league

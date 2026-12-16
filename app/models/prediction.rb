@@ -8,7 +8,7 @@ class Prediction < ApplicationRecord
   before_validation :set_default_season, on: :create
 
   validate :match_must_be_upcoming, on: [ :create, :update ], if: -> {
-    will_save_change_to_home_score? || will_save_change_to_away_score?
+    new_record? || will_save_change_to_home_score? || will_save_change_to_away_score?
   }
 
   scope :scored, -> {
@@ -57,7 +57,7 @@ class Prediction < ApplicationRecord
   def match_must_be_upcoming
     return if match.blank?
     # require the match to be "TIMED" (hasn't started) & we also check date and time jic now
-    unless match.status == "TIMED" && match.scheduled_at > Time.current - 5.minutes
+    unless match.status == "TIMED" && match.scheduled_at && match.scheduled_at > Time.current - 5.minutes
       errors.add(:base, "Predictions are closed for this match")
     end
   end

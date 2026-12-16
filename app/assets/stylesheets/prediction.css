@@ -19,6 +19,13 @@
   background: rgb(147, 151, 188);
 }
 
+.prediction-errors {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #a91935;
+  font-size: 0.875rem;
+}
+
 @media (width > 600px) {
   .prediction-submit-mobile {
     display: none;
