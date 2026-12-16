@@ -10,6 +10,11 @@
       class: "MatchFetcherWorker"
       queue: default
 
+    default_prediction_job:
+      cron: "*/5 * * * *"
+      class: "DefaultPredictionWorker"
+      queue: default
+
     prediction_evaluation_job:
       cron: "*/10 * * * *"  # every 10 minutes
       class: "PredictionEvaluationWorker"
