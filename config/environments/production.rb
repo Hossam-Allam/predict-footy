@@ -97,7 +97,6 @@ Rails.application.configure do
     protocol: "https"
   }
 
-  Rails.application.configure do
-    config.require_master_key = true
-  end
+  # The Docker asset build uses a throwaway secret. Require the master key at runtime.
+  config.require_master_key = ENV["SECRET_KEY_BASE_DUMMY"] != "1"
 end
