@@ -15,7 +15,7 @@ module Mobile
 
       get mobile_auth_exchange_url, params: { code: handoff.raw_code }
 
-      assert_redirected_to root_path
+      assert_redirected_to root_path(mobile_auth: "complete")
       assert_not MobileAuthHandoff.exists?(handoff.id)
     end
 
@@ -26,7 +26,7 @@ module Mobile
       get mobile_auth_exchange_url, params: { code: handoff.raw_code }
 
       assert_redirected_to root_path
-      assert_equal "This mobile sign-in link is invalid or has expired. Please try again.", flash[:alert]
+      assert_equal "GitHub sign-in link has expired. Please try again.", flash[:alert]
     end
   end
 end

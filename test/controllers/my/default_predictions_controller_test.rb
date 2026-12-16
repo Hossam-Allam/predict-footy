@@ -3,13 +3,6 @@ require "test_helper"
 class My::DefaultPredictionsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  self.fixture_table_names = []
-
-  def before_setup
-    ActionCable.server.config.cable ||= { "adapter" => "test" }
-    super
-  end
-
   setup do
     @user = User.create!(name: "Default Picker", email: "default@example.com", password: "password123")
   end

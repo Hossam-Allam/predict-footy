@@ -4,8 +4,10 @@ one:
   user: one
   league: one
   points: 1
+  season: <%= Season.current %>
 
 two:
   user: two
   league: two
   points: 1
+  season: <%= Season.current %>

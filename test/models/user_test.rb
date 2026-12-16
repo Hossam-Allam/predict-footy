@@ -1,8 +1,6 @@
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
-  self.fixture_table_names = []
-
   setup do
     @user = User.create!(name: "FootyFan", email: "fan@example.com", password: "password123")
   end
