@@ -6,6 +6,6 @@ one:
   owner: one
 
 two:
-  name: MyString
-  unique_code: MyString
+  name: MyString2
+  unique_code: MyString2
   owner: two
