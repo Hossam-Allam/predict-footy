@@ -51,11 +51,7 @@
         <% end %>
       </div>
 
-      <% if @memberships.total_pages > 1 %>
-        <nav class="standings-pagination" aria-label="Standings pages">
-          <%= paginate @memberships %>
-        </nav>
-      <% end %>
+      <%= paginate @memberships, pagination_label: "Standings pages" %>
     </section>
   </div>
 <% end %>

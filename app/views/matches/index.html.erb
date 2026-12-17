@@ -21,13 +21,6 @@
   <% end %>
 </div>
 
-<div class="pagination">
-  <% if showing_results %>
-    <%= paginate @finished_matches %>
-  <% elsif @upcoming_matches.empty? %>
-    <%= paginate @finished_matches %>
-  <% else %>
-    <%= paginate @upcoming_matches %>
-  <% end %>
-</div>
+<% matches = (showing_results || @upcoming_matches.empty?) ? @finished_matches : @upcoming_matches %>
+<%= paginate matches, pagination_label: "Fixture pages" %>
 

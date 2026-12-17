@@ -256,43 +256,6 @@
     outline-offset: -2px;
 }
 
-.standings-pagination .pagination {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    font: inherit;
-}
-
-.standings-pagination .pagination a,
-.standings-pagination .pagination .disabled {
-    display: inline-grid;
-    box-sizing: border-box;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    margin: 0;
-    padding: 0.4rem 0.6rem;
-    place-items: center;
-    border: 1px solid #d8dfe9;
-    border-radius: 0.5rem;
-    background: #ffffff;
-    color: var(--accent-ink);
-    font-size: 0.875rem;
-    font-weight: 700;
-}
-
-.standings-pagination .pagination .disabled {
-    background: #edf1f8;
-    color: #5b687b;
-}
-
-.standings-pagination .pagination a:hover {
-    background: #edf1f8;
-}
-
 .league-detail :is(a, button, input):focus-visible {
     outline: 2px solid #a91935;
     outline-offset: 2px;

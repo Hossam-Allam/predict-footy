@@ -28,13 +28,6 @@
   <% end %>
 </div>
 
-<div class="pagination">
-  <% if params[:prediction_type] == 'unscored' %>
-    <%= paginate @unscored_predictions %>
-  <% else %>
-    <%= paginate @scored_predictions %>
-  <% end %>
-</div>
-
-
+<% predictions = params[:prediction_type] == 'unscored' ? @unscored_predictions : @scored_predictions %>
+<%= paginate predictions, pagination_label: "Prediction pages" %>
 

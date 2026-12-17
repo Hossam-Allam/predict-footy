@@ -15,6 +15,4 @@
     <% end %>
 </div>
 
-<div class="pagination">
-    <%= paginate @scored_predictions %>
-</div>
+<%= paginate @scored_predictions, pagination_label: "Prediction pages" %>
