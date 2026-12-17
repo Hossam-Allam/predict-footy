@@ -1,30 +1,65 @@
-# FootyPredict ⚽🏆
+# Footy Predict
 
-A web application where users can predict football match outcomes, compete in leagues, and track their predictions.
+Predict Premier League scores, compete with friends in private leagues and track your accuracy throughout the season.
 
-## Features ✨
+[Open Footy Predict](https://footypredict.up.railway.app/) · [How to play](https://footypredict.up.railway.app/about)
 
-- **User Authentication**  
-  Sign up/in with email or GitHub using Devise + Omniauth
-- **Private Leagues**  
-  Create and manage private prediction leagues
-- **Match Predictions**  
-  Predict scores for upcoming Premier League fixtures
-- **Scoring System**  
-  Earn points for correct predictions (exact score +3, correct outcome +1)
-- **Leaderboards**  
-  Track user rankings and points within each league
+## How to play
 
-## Technologies 🛠️
+1. **Create an account** with your email address or sign in with GitHub.
+2. **Make your predictions.** Open an upcoming fixture and enter the home and away scores. Kickoff times appear in your local time zone.
+3. **Compete in leagues.** Create a private league and share its invite code, or join a friend's league. Follow your rank on each leaderboard.
+4. **Review your results.** Open Predictions to see pending picks, past scores and a breakdown of your accuracy.
 
-- **Backend**: Ruby on Rails 7
-- **Database**: PostgreSQL, Redis
-- **Frontend**:    
-  - Turbo Rails  
-  - Custom CSS
-- **Authentication**: Devise + Omniauth
-- **API Integration**: Football-data.org
-- **Cron Jobs**: Sidekiq-scheduler Through Redis
-- **Pagination**: Kaminari
+### Scoring
 
+You can earn up to three points per match. The table shows how three different predictions score in a **2–1 home win**.
 
+| Your prediction | Result | Points |
+| --- | --- | ---: |
+| 2–1 | Exact score | 3 |
+| 1–0 | Correct winner, different score | 1 |
+| 1–1 | Incorrect outcome | 0 |
+
+The same rule applies to draws. Predicting 1–1 when the match ends 2–2 earns one point.
+
+## Profile and default predictions
+
+Your **Profile** shows your prediction count, exact scores and total points for the current season. You can also update your username, email address and password, or open your prediction history.
+
+To save a fallback score for fixtures you miss, open **Profile**, turn on **Use a default prediction**, enter the home and away scores, then select **Save default prediction**.
+
+A pick you make for a specific fixture takes priority. You can change or disable the default for future kickoffs. Predictions made with your saved score appear in your history with a **Default** label.
+
+## Technologies and packages
+
+| Area | Technologies and packages |
+| --- | --- |
+| Web application | Ruby 3.3.14, Rails 8.1.4.1, Puma and Bootsnap |
+| Data and pagination | PostgreSQL via Active Record and `pg`, with Kaminari for pagination |
+| Interface | ERB, custom CSS, Hotwire (`turbo-rails` and `stimulus-rails`) and GSAP for match animations |
+| Assets | Propshaft and `importmap-rails` |
+| Authentication | Devise, OmniAuth, `omniauth-github` and `omniauth-rails_csrf_protection` |
+| Request throttling | Rack::Attack (`rack-attack`) |
+| Football data | HTTParty and the football-data.org v4 API for Premier League fixtures and results |
+| Background jobs | Sidekiq, Redis, `sidekiq-scheduler` and Whenever |
+| Email | Action Mailer with a [custom Brevo delivery method](lib/brevo_delivery_method.rb) |
+| Development and testing | `dotenv-rails`, Minitest, Capybara and Selenium WebDriver |
+| Deployment and CI | Docker, Railway and GitHub Actions |
+
+See the [Gemfile](Gemfile) for direct dependencies, [Gemfile.lock](Gemfile.lock) for resolved versions and the [import map](config/importmap.rb) for JavaScript packages.
+
+## Match updates and scoring
+
+The [Sidekiq schedule](config/sidekiq.yml) fetches fixtures and results every 15 minutes and evaluates predictions every 20 minutes. The [Whenever schedule](config/schedule.rb) defines a separate cron configuration that fetches matches every 15 minutes and evaluates predictions every two hours.
+
+## Tests and code quality
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs the Rails test suite, checks Ruby style with RuboCop, scans Rails code with Brakeman and audits JavaScript dependencies. With PostgreSQL running and the project dependencies installed, you can run these checks locally.
+
+```sh
+RAILS_ENV=test bin/rails db:test:prepare test test:system
+bin/rubocop
+bin/brakeman --no-pager
+bin/importmap audit
+```
