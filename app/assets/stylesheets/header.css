@@ -257,3 +257,14 @@
     color: #a91935;
   }
 }
+
+@media (max-width: 22rem) {
+  .header-nav {
+    gap: 0.25rem;
+  }
+
+  .header-nav .nav-link {
+    padding-inline: 0.25rem;
+    font-size: 0.8125rem;
+  }
+}

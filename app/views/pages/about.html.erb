@@ -1,28 +1,74 @@
+<% content_for :title, "About | Footy Predict" %>
 <%= render "shared/header" %>
-<h1 class="Lindex-title">About</h1>
 
-<div class="about">
-    <h2 class="sub-header">Introduction</h2>
-    <p>Think you know football? Prove it!</p>
-    <p><strong>Footy Predict</strong> is where you and your friends compete to predict football match results — and earn points for accuracy.</p>
+<article class="about">
+  <header class="about-intro">
+    <div>
+      <h1>About Footy Predict</h1>
+      <p>Predict Premier League scores before kickoff, earn points for accuracy and
+        compete with friends in private leagues.</p>
+    </div>
+    <%= link_to "View fixtures", root_path, class: "about-fixtures" %>
+  </header>
 
-    <ul>
-        <li>🔮 Predict upcoming fixtures</li>
-        <li>📈 Track your scores and rankings</li>
-        <li>🏆 Battle for bragging rights each week</li>
-    </ul>
+  <section class="about-scoring" aria-labelledby="scoring-heading">
+    <div class="about-example">
+      <h2 id="scoring-heading">How scoring works</h2>
+      <p>Example final score</p>
+      <div class="about-score">Home <strong>2 – 1</strong> Away</div>
+    </div>
 
-    <p>Whether you're a casual fan or a stats-obsessed tactician, Footy Predict makes every match even more exciting.</p>
-    <p>Predictions are currently limited to the Premier League, with plans to expand to other leagues and competitions in the future.</p>
-    <p><strong>Ready to play? Create your account and make your picks!</strong></p>
+    <table aria-label="Points for a 2–1 home win">
+      <thead>
+        <tr>
+          <th scope="col">Your pick</th>
+          <th scope="col">Result</th>
+          <th scope="col">Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">2 – 1</th>
+          <td>Exact score</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th scope="row">1 – 0</th>
+          <td>Correct winner or draw, different score</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <th scope="row">1 – 1</th>
+          <td>Incorrect outcome</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-    <h2 class="sub-header">Rules</h2>
-    <p>The goal of the game is simple: predict the exact scores for each match.</p>
-    <ul>
-        <li>✅ 3 points for predicting the exact score</li>
-        <li>⚖️ 1 point for predicting the correct outcome (win/loss/draw)</li>
-        <li>❌ 0 points if your prediction is completely off</li>
-    </ul>
-    <p>Make smart picks and climb the leaderboard!</p>
-</div>
+  <div class="about-account">
+    <section>
+      <h2>Your profile</h2>
+      <p>Track your predictions, exact scores and total points for the season.
+        You can also update your username, email address and password.</p>
+      <p>Review individual matches in your prediction history. Picks that used your
+        saved score are marked <strong>Default</strong>.</p>
+      <% if user_signed_in? %>
+        <%= link_to "View profile", edit_user_registration_path %>
+      <% else %>
+        <%= link_to "Sign in to view your profile", new_user_session_path %>
+      <% end %>
+    </section>
 
+    <section>
+      <h2>Default prediction</h2>
+      <p>Choose a fallback score for fixtures you miss. Your own pick for a match
+        always takes priority.</p>
+      <p>In your profile, turn on <strong>Use a default prediction</strong>, enter the home and
+        away scores, then save. You can change or turn off the default for future kickoffs.</p>
+      <% if user_signed_in? %>
+        <%= link_to "Manage default prediction", edit_user_registration_path(anchor: "default-prediction") %>
+      <% end %>
+    </section>
+  </div>
+</article>
