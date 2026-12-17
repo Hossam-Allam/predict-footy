@@ -310,7 +310,19 @@ Devise.setup do |config|
   # changed. Defaults to true, so a user is signed in automatically after changing a password.
   # config.sign_in_after_change_password = true
 
-  config.omniauth :github, ENV["GITHUB_KEY"], ENV["GITHUB_SECRET"], scope: "user:email", provider_ignores_state: false
+  # OmniAuth runs setup for both the authorization redirect and the callback.
+  github_setup = lambda do |env|
+    strategy = env.fetch("omniauth.strategy")
+    if strategy.request.host.casecmp?("footypredict.up.railway.app")
+      strategy.options.client_id = ENV.fetch("GITHUB_NEW_KEY")
+      strategy.options.client_secret = ENV.fetch("GITHUB_NEW_SECRET")
+    else
+      strategy.options.client_id = ENV.fetch("GITHUB_KEY")
+      strategy.options.client_secret = ENV.fetch("GITHUB_SECRET")
+    end
+  end
+
+  config.omniauth :github, setup: github_setup, scope: "user:email", provider_ignores_state: false
 
   config.mailer_sender = "predictfootynotis@gmail.com"
 end
