@@ -20,4 +20,12 @@
       class: "PredictionEvaluationWorker"
       queue: default
 
+    standings_fetcher_job:
+      cron: "0 6 * * * UTC"
+      class: "StandingsFetcherWorker"
+      queue: default
 
+    bot_prediction_job:
+      cron: "*/15 * * * *"
+      class: "BotPredictionWorker"
+      queue: default

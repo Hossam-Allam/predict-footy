@@ -76,7 +76,9 @@ class Prediction < ApplicationRecord
   end
 
   def adjust_league_points!(delta)
-    LeagueMembership.where(user_id: user_id, season: CURRENT_SEASON).each do |membership|
+    # Use the same eligibility cutoff for delayed evaluations and score corrections.
+    LeagueMembership.where(user_id: user_id, season: CURRENT_SEASON)
+      .where("created_at < ?", match.scheduled_at).each do |membership|
       membership.increment!(:points, delta)
     end
   end

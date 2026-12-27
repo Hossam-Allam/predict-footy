@@ -7,5 +7,5 @@ one:
 
 two:
   name: MyString
-  unique_code: MyString
+  unique_code: MyString2
   owner: two

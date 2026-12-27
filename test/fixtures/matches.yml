@@ -12,7 +12,7 @@ one:
   status: MyString
 
 two:
-  external_id: 1
+  external_id: 2
   season: 1
   matchday: 1
   scheduled_at: 2025-02-17 21:48:20

@@ -1,0 +1,2 @@
+class PremierLeagueStanding < ApplicationRecord
+end
