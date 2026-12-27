@@ -13,13 +13,21 @@ class User < ApplicationRecord
   validates :email, uniqueness: { allow_blank: true }
   validates :name, presence: true, uniqueness: { case_sensitive: false, message: "taken" }
 
-  after_create :join_worldwide_league
+  after_create :join_public_leagues, unless: :bot_strategy?
+
+  def active_for_authentication?
+    !bot_strategy? && super
+  end
+
+  def send_reset_password_instructions
+    super unless bot_strategy?
+  end
 
   def self.from_omniauth(auth)
-    user = User.find_or_initialize_by(provider: auth.provider, uid: auth.uid)
+    user = User.where(bot_strategy: nil).find_or_initialize_by(provider: auth.provider, uid: auth.uid)
 
     if user.new_record?
-      existing_user = User.find_by(email: auth.info.email)
+      existing_user = User.find_by(email: auth.info.email, bot_strategy: nil)
       if existing_user
         # Merge accounts: Link GitHub credentials to existing user
         existing_user.update!(provider: auth.provider, uid: auth.uid)
@@ -32,17 +40,15 @@ class User < ApplicationRecord
       end
     end
 
-    user.save!
+    user.save
     user
   end
 
   private
 
-  def join_worldwide_league
-    worldwide = League.find_by(name: "Worldwide")
-    if worldwide.present?
-      # Creates the membership unless one already exists.
-      league_memberships.find_or_create_by!(league: worldwide)
+  def join_public_leagues
+    [ League.find_by(name: "Worldwide"), BotLeague.league ].compact.each do |league|
+      league_memberships.find_or_create_by!(league: league, season: Season.current)
     end
   end
 end

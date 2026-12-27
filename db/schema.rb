@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_13_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -89,6 +89,13 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_13_120000) do
     t.index ["user_id", "match_id"], name: "index_predictions_on_user_id_and_match_id", unique: true
   end
 
+  create_table "premier_league_standings", force: :cascade do |t|
+    t.integer "season", null: false
+    t.jsonb "teams", null: false
+    t.datetime "fetched_at", null: false
+    t.index ["season"], name: "index_premier_league_standings_on_season", unique: true
+  end
+
   create_table "table_prediction_entries", force: :cascade do |t|
     t.bigint "table_prediction_id", null: false
     t.bigint "team_id", null: false
@@ -132,6 +139,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_13_120000) do
     t.string "uid"
     t.string "name"
     t.string "remember_token"
+    t.string "bot_strategy"
+    t.index ["bot_strategy"], name: "index_users_on_bot_strategy", unique: true, where: "(bot_strategy IS NOT NULL)"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["remember_token"], name: "index_users_on_remember_token"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true

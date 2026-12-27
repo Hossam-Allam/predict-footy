@@ -51,7 +51,28 @@ See the [Gemfile](Gemfile) for direct dependencies, [Gemfile.lock](Gemfile.lock)
 
 ## Match updates and scoring
 
-The [Sidekiq schedule](config/sidekiq.yml) fetches fixtures and results every 15 minutes and evaluates predictions every 20 minutes. The [Whenever schedule](config/schedule.rb) defines a separate cron configuration that fetches matches every 15 minutes and evaluates predictions every two hours.
+The deployed workers run on the `sidekiq` branch. They fetch matches and apply default predictions every five minutes, evaluate results every ten minutes, and generate bot predictions every fifteen minutes. The standings job runs daily at 06:00 UTC. The web app and workers share PostgreSQL and must use the same `CURRENT_SEASON`.
+
+## Bot League
+
+All players compete alongside ten bots on the regular league leaderboard. Everyone starts at zero when enrolled. A prediction counts if the player joined before kickoff, even if they submitted their prediction before joining. The same cutoff applies when correcting scores in any league.
+
+Six bots always pick their namesake scoreline (1–0, 2–0, 2–1, 3–1, 0–0 or 1–1). Random Bot draws each team's score independently from 0 to 3. Three bots use the latest overall Premier League table. The scores below list the home side first.
+
+| Bot | Home ahead by 8+ places | Home ahead by 1–7 | Away ahead by 8+ | Away ahead by 1–7 |
+| --- | --- | --- | --- | --- |
+| Standings Bot | 1–0 | 1–0 | 0–1 | 0–1 |
+| Home Advantage Bot | 1–0 | 1–0 | 1–1 | 1–1 |
+| Big Gap Bot | 2–0 | 1–0 | 0–1 | 1–1 |
+
+If a refresh fails, the bots keep using the last successful table for this season. They pick 1–1 if either team is missing, both have yet to play, or their ranks are tied. Picks are saved once in the hour before kickoff.
+
+### Launching Bot League
+
+1. Run `bin/rails db:migrate` from `main` on the shared database before starting either updated service. Deploy the web app.
+2. Deploy the `sidekiq` branch with the existing `FOOTBALL_API_KEY` and restart Sidekiq with `config/sidekiq.yml`. Run `bin/rails runner 'StandingsFetcherWorker.new.perform'` there to populate the table before the first predictions.
+3. Run `bin/rails bots:setup` from `main` before the first eligible kickoff. This creates the bot accounts, assigns 1-0 Bot as league owner and enrolls existing players. New signups join automatically. Rerunning setup preserves scores and membership dates.
+4. If kickoff is less than 15 minutes away, run `bin/rails runner 'BotPredictionWorker.new.perform'` from `sidekiq` to generate picks immediately.
 
 ## Tests and code quality
 
